@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head>
+    <script src="p5.js"></script>
+    <script src="p5.dom.min.js"></script>
+    <script src="p5.sound.min.js"></script>
+<script src="./p5.play.js"></script>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="utf-8">
+
+  </head>
+  <body>
+      <script src="sketch.js"></script>
+      <script>
+        window.addEventListener("load", function() {
+            window.parent.postMessage({isStreamlitMessage: true, type: "streamlit:setFrameHeight", height: 300}, "*");
+            window.parent.postMessage({isStreamlitMessage: true, type: "streamlit:componentReady", apiVersion: 1}, "*");
+            window.focus();
+        });
+        document.addEventListener("click", function() {
+            window.focus();
+        });
+        function sendScoreToStreamlit(score, isGameOver) {
+            window.parent.postMessage({
+                isStreamlitMessage: true,
+                type: "streamlit:setComponentValue",
+                value: {score: score, isGameOver: isGameOver}
+            }, "*");
+        }
+      </script>
+  </body></html>
